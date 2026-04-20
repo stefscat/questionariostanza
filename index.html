@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benessere, Partecipazione e Accessibilità — FORLILPSI</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+    :root {
+      --green:   #2D6A4F;
+      --mint:    #52B788;
+      --sky:     #74C7EC;
+      --cream:   #F8F4EE;
+      --sand:    #E9DDD0;
+      --charcoal:#1E2322;
+      --mid:     #4A5568;
+      --white:   #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.65;
+    }
+
+    /* ── PRINT ── */
+    @media print {
+      body { background: white; font-size: 11pt; }
+      .no-print { display: none !important; }
+      .hero { min-height: auto; padding: 2cm 1.5cm 1.5cm; page-break-after: avoid; }
+      .hero-badge { display: none; }
+      section { padding: 1cm 1.5cm; page-break-inside: avoid; }
+      .card-grid { grid-template-columns: 1fr 1fr; gap: 0.8cm; }
+      .card { border: 1px solid #ccc; }
+      .qr-wrap { page-break-inside: avoid; }
+      footer { page-break-before: auto; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(145deg, var(--green) 0%, #1B4332 55%, #0D2818 100%);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 5rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* decorative circles */
+    .hero::before, .hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.07;
+    }
+    .hero::before {
+      width: 700px; height: 700px;
+      background: var(--mint);
+      top: -200px; right: -150px;
+    }
+    .hero::after {
+      width: 400px; height: 400px;
+      background: var(--sky);
+      bottom: -100px; left: -80px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 100px;
+      padding: 0.4rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-badge span { color: var(--mint); font-size: 1rem; }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.15;
+      max-width: 820px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--mint);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 560px;
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      border-radius: 100px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+
+    .btn-primary {
+      background: var(--mint);
+      color: var(--charcoal);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.45);
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mint);
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      color: var(--green);
+      margin-bottom: 1.25rem;
+      line-height: 1.2;
+    }
+
+    p { color: var(--mid); max-width: 680px; }
+
+    /* ── INTRO STRIP ── */
+    .intro-strip {
+      background: var(--white);
+      border-left: 5px solid var(--mint);
+      padding: 2rem 2.5rem;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.97rem;
+      color: var(--mid);
+      line-height: 1.8;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+      margin-top: 2rem;
+    }
+
+    /* ── CARD GRID ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem 1.75rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,0.12); }
+
+    .card-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      color: var(--green);
+      margin-bottom: 1.1rem;
+    }
+    .icon-green  { background: #D8F3DC; }
+    .icon-blue   { background: #DBEAFE; }
+    .icon-yellow { background: #FEF3C7; }
+    .icon-pink   { background: #FCE7F3; }
+
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 0.5rem;
+    }
+
+    .card p { font-size: 0.88rem; max-width: 100%; }
+
+    /* ── QR ── */
+    .qr-section {
+      background: linear-gradient(135deg, var(--green), #1B4332);
+      color: var(--white);
+      border-radius: 24px;
+      padding: 4rem 2.5rem;
+      text-align: center;
+      box-shadow: 0 12px 48px rgba(45,106,79,0.35);
+      max-width: 1000px;
+      margin: 0 auto 5rem;
+    }
+
+    .qr-section h2 { color: var(--white); margin-bottom: 0.75rem; }
+    .qr-section p  { color: rgba(255,255,255,0.75); max-width: 560px; margin: 0 auto 2.5rem; }
+
+    .qr-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+    }
+
+    .qr-box {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 1.25rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    }
+
+    .qr-box img {
+      display: block;
+      width: 180px; height: 180px;
+      border-radius: 8px;
+    }
+
+    .qr-url {
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      color: var(--mid);
+      word-break: break-all;
+      text-align: center;
+      max-width: 200px;
+    }
+
+    .qr-info { text-align: left; max-width: 340px; }
+
+    .qr-stat {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 0.9rem 1.25rem;
+      margin-bottom: 0.9rem;
+    }
+    .qr-stat-icon { font-size: 1.5rem; }
+    .qr-stat-text { font-size: 0.88rem; color: rgba(255,255,255,0.85); }
+    .qr-stat-text strong { display: block; color: var(--white); font-size: 1rem; }
+
+    /* ── UD PRINCIPLES ── */
+    .ud-section { background: var(--sand); padding: 5rem 2rem; }
+
+    .ud-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .ud-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+
+    .ud-item {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+    }
+
+    .ud-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--mint);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .ud-item h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 0.3rem;
+    }
+
+    .ud-item p { font-size: 0.78rem; max-width: 100%; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal);
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      padding: 2.5rem 2rem;
+      font-size: 0.82rem;
+    }
+    footer strong { color: var(--white); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 60px; height: 4px;
+      background: var(--mint);
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .hero { padding: 4rem 1.5rem 3rem; }
+      section { padding: 3.5rem 1.25rem; }
+      .qr-section { padding: 3rem 1.5rem; }
+      .qr-wrap { flex-direction: column; }
+      .qr-info { text-align: center; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HERO ── -->
+  <div class="hero">
+    <div class="hero-badge">
+      Ricerca per l'Inclusione · Università di Firenze (FORLILPSI)
+    </div>
+
+    <div class="qr-box" style="margin-bottom: 2.5rem; position: relative; z-index: 1;">
+      <img
+        src="data:image/png;base64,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"
+        alt="QR Code questionario"
+        style="width:200px; height:200px; display:block;"
+      />
+      <p style="text-align:center; font-size:0.72rem; color:var(--mid); margin-top:0.6rem; word-break:break-all; max-width:200px;">forlilpsi.limesurvey.net/146683?lang=it</p>
+    </div>
+
+    <h1>
+      <em>Benessere, Partecipazione</em><br>e Accessibilità<br>nel Dipartimento FORLILPSI
+    </h1>
+    <p class="hero-sub">
+      Un'indagine per ascoltare gli studenti e migliorare l'esperienza universitaria di tutte e tutti.
+    </p>
+    <div class="cta-group">
+      <a href="https://forlilpsi.limesurvey.net/146683?lang=it" target="_blank" class="btn btn-primary">
+        ▶ Compila il questionario
+      </a>
+      <a href="#descrizione" class="btn btn-outline no-print">
+        Scopri di più ↓
+      </a>
+    </div>
+  </div>
+
+  <!-- ── DESCRIZIONE ── -->
+  <section id="descrizione">
+    <span class="section-label">Il Progetto</span>
+    <div class="divider"></div>
+    <h2>Di cosa si tratta</h2>
+    <div class="intro-strip">
+      Il gruppo di ricerca coordinato dalla <strong>Prof.ssa Chiara Pecini</strong> del Dipartimento FORLILPSI intende raccogliere le opinioni degli studenti e delle studentesse sul <strong>benessere percepito</strong>, la <strong>partecipazione al contesto universitario</strong> e l'utilizzo dei servizi per l'apprendimento e la partecipazione alla vita universitaria.<br><br>
+      Ti invitiamo a compilare il seguente <strong>questionario anonimo</strong>. Il tempo richiesto è di circa <strong>20–25 minuti</strong>. I dati saranno utilizzati per la comprensione dei bisogni e dei desiderata degli studenti al fine di migliorare l'accoglienza degli spazi condivisi.
+    </div>
+  </section>
+
+  <!-- ── CARD TEMI ── -->
+  <section style="padding-top: 0;">
+    <span class="section-label">Cosa indaga</span>
+    <div class="divider"></div>
+    <h2>Le aree del questionario</h2>
+    <p>Il questionario esplora cinque dimensioni fondamentali dell'esperienza studentesca, più un approfondimento sull'Aula Disabilità e un profilo sensoriale individuale.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon icon-green">A</div>
+        <h3>Appartenenza e Riconoscimento</h3>
+        <p>Quanto ti senti parte della comunità del dipartimento e accolto/a per quello che sei.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-blue">B</div>
+        <h3>Partecipazione Didattica</h3>
+        <p>Accessibilità dei materiali, modalità d'esame e carico di lavoro rispetto alle tue caratteristiche.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-yellow">C</div>
+        <h3>Accessibilità degli Spazi</h3>
+        <p>Adeguatezza di aule, corridoi, arredi e segnaletica alle diverse esigenze motorie e sensoriali.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-pink">D</div>
+        <h3>Accessibilità Digitale</h3>
+        <p>Navigabilità delle piattaforme, leggibilità dei materiali online e chiarezza delle comunicazioni.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-green">E</div>
+        <h3>Supporto Individuale</h3>
+        <p>Conoscenza e fruibilità dei servizi di supporto e facilità nel richiedere adattamenti.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-blue">F</div>
+        <h3>Profilo Sensoriale</h3>
+        <p>Una scala standardizzata (SPQ-SF-35) per capire come ciascuno percepisce e processa gli stimoli sensoriali.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── UNIVERSAL DESIGN ── -->
+  <div class="ud-section">
+    <div class="ud-inner">
+      <span class="section-label">Principi guida</span>
+      <div class="divider"></div>
+      <h2>Universal Design for Learning</h2>
+      <p>Questa ricerca si radica nei principi dell'Universal Design: progettare spazi, strumenti e didattica che funzionino per tutte le persone, non come eccezione ma come norma.</p>
+
+      <div class="ud-grid">
+        <div class="ud-item">
+          <div class="ud-num">01</div>
+          <h4>Equità d'uso</h4>
+          <p>Utile e fruibile da persone con capacità diverse.</p>
+        </div>
+        <div class="ud-item">
+          <div class="ud-num">02</div>
+          <h4>Flessibilità</h4>
+          <p>Si adatta a preferenze e abilità individuali.</p>
+        </div>
+        <div class="ud-item">
+          <div class="ud-num">03</div>
+          <h4>Semplicità</h4>
+          <p>Facile da capire indipendentemente da esperienza o competenza linguistica.</p>
+        </div>
+        <div class="ud-item">
+          <div class="ud-num">04</div>
+          <h4>Percezione</h4>
+          <p>Comunicazione efficace delle informazioni per l'utente, qualunque sia il contesto.</p>
+        </div>
+        <div class="ud-item">
+          <div class="ud-num">05</div>
+          <h4>Tolleranza all'errore</h4>
+          <p>Minimizza pericoli e conseguenze negative di azioni accidentali o involontarie.</p>
+        </div>
+        <div class="ud-item">
+          <div class="ud-num">06</div>
+          <h4>Basso sforzo fisico</h4>
+          <p>Può essere usato in modo efficiente e confortevole con minimo affaticamento.</p>
+        </div>
+        <div class="ud-item">
+          <div class="ud-num">07</div>
+          <h4>Spazio e misura</h4>
+          <p>Dimensioni e spazio appropriati per l'avvicinamento, la presa e l'uso.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── QR / CTA ── -->
+  <section style="padding-bottom: 0;">
+    <div class="qr-section">
+      <div class="qr-box" style="margin: 0 auto 2rem;">
+        <img
+          src="data:image/png;base64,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"
+          alt="QR Code questionario"
+          style="width:200px;height:200px;"
+        />
+      </div>
+
+      <h2>Partecipa all'indagine</h2>
+      <p>Anonimo · 20–25 minuti · I tuoi dati restano riservati e servono esclusivamente per la ricerca</p>
+
+      <div class="qr-wrap" style="margin-top:2rem;">
+        <div class="qr-info" style="text-align:center; max-width:420px;">
+          <div class="qr-stat">
+            <div class="qr-stat-text">
+              <strong>71 domande</strong>
+              suddivise in 6 sezioni tematiche
+            </div>
+          </div>
+          <div class="qr-stat">
+            <div class="qr-stat-text">
+              <strong>Completamente anonimo</strong>
+              conforme al GDPR Reg. UE 2016/679
+            </div>
+          </div>
+
+          <p class="qr-url" style="color:rgba(255,255,255,0.6); margin-top:1.25rem; font-size:0.82rem;">forlilpsi.limesurvey.net/146683?lang=it</p>
+
+          <a href="https://forlilpsi.limesurvey.net/146683?lang=it" target="_blank" class="btn btn-primary no-print" style="margin-top:1.25rem; display:inline-flex;">
+            ▶ Apri il questionario
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <p>
+      <strong>Dipartimento FORLILPSI</strong> · Università degli Studi di Firenze<br>
+      Gruppo di ricerca coordinato da <strong>Prof.ssa Chiara Pecini</strong><br><br>
+      <span style="font-size:0.75rem;">I dati raccolti sono anonimi e utilizzati esclusivamente per finalità di ricerca. La partecipazione è volontaria.</span>
+    </p>
+  </footer>
+
+</body>
+</html>
